@@ -59,6 +59,22 @@ describe("parse", () => {
     assert.deepStrictEqual(parse("2001-02-02T01:00:01.123Z"), new Date(Date.UTC(2001, 1, 2, 1, 0, 1, 123)));
     assert.deepStrictEqual(parse("2001-10-21T01:00:01.123Z"), new Date(Date.UTC(2001, 9, 21, 1, 0, 1, 123)));
   });
+  it("returns the expected value for deciseconds", () => {
+    assert.deepStrictEqual(parse("2001-01-01T00:00:00.1Z"), new Date(Date.UTC(2001, 0, 1, 0, 0, 0, 100)));
+    assert.deepStrictEqual(parse("2001-02-02T00:00:00.1Z"), new Date(Date.UTC(2001, 1, 2, 0, 0, 0, 100)));
+    assert.deepStrictEqual(parse("2001-10-21T00:00:00.1Z"), new Date(Date.UTC(2001, 9, 21, 0, 0, 0, 100)));
+    assert.deepStrictEqual(parse("2001-01-01T01:00:01.1Z"), new Date(Date.UTC(2001, 0, 1, 1, 0, 1, 100)));
+    assert.deepStrictEqual(parse("2001-02-02T01:00:01.1Z"), new Date(Date.UTC(2001, 1, 2, 1, 0, 1, 100)));
+    assert.deepStrictEqual(parse("2001-10-21T01:00:01.1Z"), new Date(Date.UTC(2001, 9, 21, 1, 0, 1, 100)));
+  });
+  it("returns the expected value for centiseconds", () => {
+    assert.deepStrictEqual(parse("2001-01-01T00:00:00.12Z"), new Date(Date.UTC(2001, 0, 1, 0, 0, 0, 120)));
+    assert.deepStrictEqual(parse("2001-02-02T00:00:00.12Z"), new Date(Date.UTC(2001, 1, 2, 0, 0, 0, 120)));
+    assert.deepStrictEqual(parse("2001-10-21T00:00:00.12Z"), new Date(Date.UTC(2001, 9, 21, 0, 0, 0, 120)));
+    assert.deepStrictEqual(parse("2001-01-01T01:00:01.12Z"), new Date(Date.UTC(2001, 0, 1, 1, 0, 1, 120)));
+    assert.deepStrictEqual(parse("2001-02-02T01:00:01.12Z"), new Date(Date.UTC(2001, 1, 2, 1, 0, 1, 120)));
+    assert.deepStrictEqual(parse("2001-10-21T01:00:01.12Z"), new Date(Date.UTC(2001, 9, 21, 1, 0, 1, 120)));
+  });
   it("returns the expected value for various timezones", () => {
     assert.deepStrictEqual(parse("2001-01-01T00:00:00.123+0000"), new Date(Date.UTC(2001, 0, 1, 0, 0, 0, 123)));
     assert.deepStrictEqual(parse("2001-01-01T00:00:00.123+00:00"), new Date(Date.UTC(2001, 0, 1, 0, 0, 0, 123)));
